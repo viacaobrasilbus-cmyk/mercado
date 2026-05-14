@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Mercado Livre - Checkout</title>
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="checkout.css">
+</head>
+<body>
+    <div class="app-container" style="min-height: 100vh; display: flex; flex-direction: column; position: relative;">
+        
+        <!-- Header Principal (Para a View de Endereço) -->
+        <header class="main-header" id="checkout-header" style="display: none;">
+            <div class="header-top">
+                <div class="logo-icon">
+                    <img src="logo.jpg" alt="Logo" style="width: 48px; height: 48px; border-radius: 8px; object-fit: cover;">
+                </div>
+                <div class="search-bar" style="background-color: transparent; box-shadow: none;">
+                    <!-- Simulando a busca -->
+                </div>
+                <div class="header-actions">
+                    <i class="fa-regular fa-bell"></i>
+                    <div class="cart-icon-wrapper">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- VIEW 1: LOADING -->
+        <div id="view-loading" class="checkout-view" style="display: flex; flex-direction: column; justify-content: center; align-items: center; flex: 1; height: 100vh; background: #fff;">
+            <h1 style="font-size: 24px; font-weight: 500; color: #333; margin-bottom: 32px; text-align: center; max-width: 250px;">Preparando tudo para sua compra</h1>
+            <div class="ml-spinner"></div>
+        </div>
+
+        <!-- VIEW 2: ADDRESS -->
+        <div id="view-address" class="checkout-view" style="display: none; background: #fff; flex: 1; padding: 16px;">
+            <h1 style="font-size: 22px; font-weight: 500; color: #333; margin-bottom: 24px;">Adicione um endereço</h1>
+            
+            <form id="address-form">
+                <div class="form-group-chk">
+                    <label>CEP</label>
+                    <div class="input-with-link">
+                        <input type="text" placeholder="Ex.: 05410001" required>
+                        <a href="#">Não sei meu CEP</a>
+                    </div>
+                </div>
+
+                <div class="form-group-chk">
+                    <label>Rua / Avenida</label>
+                    <input type="text" placeholder="Ex.: Avenida los Leones, 4563" required>
+                </div>
+
+                <div class="form-row-chk">
+                    <div class="form-group-chk" style="flex: 1;">
+                        <label>Número</label>
+                        <input type="text" placeholder="Ex.: 1234">
+                    </div>
+                    <div class="checkbox-group" style="display: flex; align-items: center; margin-top: 24px; margin-left: 16px;">
+                        <span style="font-size: 14px; margin-right: 8px;">Sem número</span>
+                        <input type="checkbox" style="width: 20px; height: 20px;">
+                    </div>
+                </div>
+
+                <div class="form-group-chk">
+                    <label>Complemento (opcional)</label>
+                    <input type="text" placeholder="Ex: 201">
+                </div>
+
+                <div class="section-title-chk" style="margin-top: 32px; margin-bottom: 16px;">
+                    <h2 style="font-size: 18px; font-weight: 500;">Dados de contato</h2>
+                    <p style="font-size: 14px; color: #666; margin-top: 4px;">Se houver algum problema no envio, você receberá uma ligação neste número.</p>
+                </div>
+
+                <div class="form-group-chk">
+                    <label>Nome completo</label>
+                    <input type="text" id="chk-nome" required>
+                </div>
+
+                <div class="form-group-chk">
+                    <label>E-mail</label>
+                    <input type="email" id="chk-email" placeholder="Para enviarmos o comprovante" required>
+                </div>
+
+                <div class="form-group-chk">
+                    <label>Documento (CPF)</label>
+                    <input type="text" id="chk-cpf" placeholder="000.000.000-00" required>
+                </div>
+
+                <div class="form-group-chk">
+                    <label>Telefone de contato</label>
+                    <input type="tel" id="chk-telefone" required>
+                </div>
+
+                <div style="margin-top: 24px; padding-bottom: 24px;">
+                    <button type="submit" class="btn-chk-primary">Salvar</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- VIEW 3: PAYMENT -->
+        <div id="view-payment" class="checkout-view" style="display: none; background: #f5f5f5; flex: 1; min-height: 100vh;">
+            <header class="payment-header" style="justify-content: space-between;">
+                <div style="display: flex; align-items: center;">
+                    <i class="fa-solid fa-arrow-left" id="btn-back-payment"></i>
+                    <h1 style="font-size: 20px; font-weight: 500; margin-left: 16px;">Escolha como pagar</h1>
+                </div>
+                <img src="logo.jpg" alt="Logo" style="width: 36px; height: 36px; border-radius: 8px; object-fit: cover;">
+            </header>
+
+            <div class="payment-content" style="padding: 16px; padding-bottom: 120px;">
+                <!-- Fast Delivery Banner -->
+                <div style="display: flex; align-items: center; margin-bottom: 16px; background-color: #e6f0fa; padding: 12px; border-radius: 8px;">
+                    <i class="fa-solid fa-bolt" style="color: #3483fa; margin-right: 8px;"></i>
+                    <span style="font-size: 14px; font-weight: 500; color: #3483fa;">Entrega rápida pelo Mercado Livre</span>
+                    <i class="fa-solid fa-circle-check" style="color: #3483fa; margin-left: 6px; font-size: 15px;"></i>
+                </div>
+
+                <!-- Simulated Address Card -->
+                <div class="address-card-blur">
+                    <div style="width: 80%; height: 16px; background: #ffebee; border-radius: 4px; margin-bottom: 8px;"></div>
+                    <div style="width: 60%; height: 16px; background: #ffebee; border-radius: 4px;"></div>
+                </div>
+
+                <div class="payment-methods-card">
+                    <div class="payment-option" onclick="selectPayment('pix')">
+                        <div class="pay-icon-circle" style="color: #00a650; border-color: #00a650;">
+                            <i class="fa-brands fa-pix"></i>
+                        </div>
+                        <div class="pay-info">
+                            <span class="pay-title">Pix</span>
+                            <span class="pay-subtitle">Aprovação imediata</span>
+                        </div>
+                        <i class="fa-solid fa-chevron-right chevron-icon"></i>
+                    </div>
+
+                    <div class="payment-option border-top" onclick="selectPayment('credit')">
+                        <div class="pay-icon-circle">
+                            <i class="fa-regular fa-credit-card"></i>
+                        </div>
+                        <div class="pay-info">
+                            <span class="pay-title">Novo cartão de crédito ou pré-pago</span>
+                        </div>
+                        <i class="fa-solid fa-chevron-right chevron-icon"></i>
+                    </div>
+
+                    <div class="payment-more border-top">
+                        <span style="color: #3483fa; font-weight: 500; font-size: 14px;">Mostrar mais meios de pagamento</span>
+                        <i class="fa-solid fa-chevron-down" style="color: #3483fa;"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fixed Bottom Section -->
+            <div class="payment-footer">
+                <div class="coupon-section">
+                    <a href="#">Inserir código do cupom</a>
+                </div>
+                <div class="total-section">
+                    <span style="font-weight: 500; font-size: 16px;">Você pagará</span>
+                    <span style="font-size: 20px; font-weight: 500;" id="checkout-total">R$ 0,00</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- VIEW 4: PIX -->
+    <div id="view-pix" class="checkout-view" style="display: none; background: #f5f5f5; flex: 1; min-height: 100vh; position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 100; overflow-y: auto;">
+        <header class="payment-header" style="justify-content: center; position: relative;">
+            <i class="fa-solid fa-arrow-left" id="btn-back-pix" style="position: absolute; left: 16px;"></i>
+            <img src="logo.jpg" alt="Logo" style="width: 48px; height: 48px; border-radius: 8px; object-fit: cover;">
+        </header>
+
+        <div style="padding: 24px 16px; display: flex; flex-direction: column; align-items: center; background: #fff; margin: 16px; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+            <i class="fa-brands fa-pix" style="font-size: 32px; color: #00a650; margin-bottom: 16px;"></i>
+            <h2 style="font-size: 20px; font-weight: 500; color: #333; margin-bottom: 8px;">Pague via Pix</h2>
+            <p style="font-size: 14px; color: #666; text-align: center; margin-bottom: 24px;">Abra o app do seu banco e escaneie o código QR ou copie o código abaixo.</p>
+            
+            <img id="pix-qr-code" src="" alt="QR Code Pix" style="width: 200px; height: 200px; border: 1px solid #eee; border-radius: 8px; margin-bottom: 24px; padding: 8px;">
+            
+            <div style="width: 100%; margin-bottom: 16px;">
+                <label style="font-size: 12px; color: #999; margin-bottom: 4px; display: block;">Pix Copia e Cola</label>
+                <div style="display: flex; gap: 8px;">
+                    <input type="text" id="pix-code-input" readonly style="flex: 1; padding: 12px; border: 1px solid #ccc; border-radius: 6px; font-size: 14px; background: #f9f9f9; color: #666;">
+                    <button id="btn-copy-pix" style="background: #3483fa; color: white; border: none; border-radius: 6px; padding: 0 16px; font-weight: 500; cursor: pointer;">Copiar</button>
+                </div>
+            </div>
+
+            <div style="background: #e6f0fa; padding: 12px; border-radius: 6px; display: flex; align-items: center; width: 100%; justify-content: center;">
+                <i class="fa-solid fa-clock" style="color: #3483fa; margin-right: 8px;"></i>
+                <span style="font-size: 13px; color: #3483fa;">Aprovação em poucos segundos</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="checkout.js"></script>
+</body>
+</html>

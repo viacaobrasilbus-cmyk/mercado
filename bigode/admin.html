@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Administrativo - Produtos</title>
+    <link rel="stylesheet" href="admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="admin-container">
+        <header class="admin-header">
+            <div class="logo">
+                <img src="logo.jpg" alt="Logo" style="width: 32px; height: 32px; border-radius: 6px; object-fit: cover;">
+                <h2>Painel Admin</h2>
+            </div>
+            <a href="/" target="_blank" class="btn-view-site">Ver Site</a>
+        </header>
+
+        <main class="admin-content">
+            <section class="scraper-section" style="background-color: #f5f5f5; padding: 16px; border-radius: 8px; margin-bottom: 24px;">
+                <h3 style="margin-top: 0;"><i class="fa-solid fa-bolt" style="color: #3483fa;"></i> Importar do Mercado Livre</h3>
+                <p style="font-size: 14px; color: #666; margin-bottom: 12px;">Cole o link de um produto real para preencher título e preço automaticamente.</p>
+                <div style="display: flex; gap: 8px;">
+                    <input type="text" id="ml-url" placeholder="https://produto.mercadolivre.com.br/MLB-..." style="flex: 1; padding: 10px; border: 1px solid #ccc; border-radius: 4px;">
+                    <button id="btn-pull" type="button" style="background-color: #3483fa; color: white; border: none; padding: 10px 16px; border-radius: 4px; cursor: pointer; font-weight: bold;">Puxar Dados</button>
+                </div>
+            </section>
+
+            <section class="form-section" id="form-section">
+                <h3 id="form-title">Adicionar Novo Produto</h3>
+                <form id="productForm">
+                    <input type="hidden" id="edit_id" name="edit_id" value="">
+                    <input type="hidden" id="scraped_image" name="scraped_image" value="">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="title">Título do Produto *</label>
+                            <input type="text" id="title" name="title" required placeholder="Ex: Smartphone Galaxy A07...">
+                        </div>
+                        <div class="form-group">
+                            <label for="slug">URL Amigável (Slug) *</label>
+                            <input type="text" id="slug" name="slug" required placeholder="Ex: smartphone-galaxy-a07" title="Usado na barra de endereço">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="condition">Condição</label>
+                            <input type="text" id="condition" name="condition" placeholder="Ex: Novo | +5mil vendidos">
+                        </div>
+                        <div class="form-group">
+                            <label for="color">Cor</label>
+                            <input type="text" id="color" name="color" placeholder="Ex: Preto">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="price">Preço (R$) *</label>
+                            <input type="number" step="0.01" id="price" name="price" required placeholder="Ex: 629.00">
+                        </div>
+                        <div class="form-group">
+                            <label for="original_price">Preço Original / Parcelamento (R$)</label>
+                            <input type="number" step="0.01" id="original_price" name="original_price" placeholder="Ex: 879.70">
+                        </div>
+                        <div class="form-group">
+                            <label for="installments">Texto do Parcelamento</label>
+                            <input type="text" id="installments" name="installments" placeholder="Ex: 10x R$ 87,97 sem juros">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="stock_amount">Quantidade em Estoque</label>
+                            <input type="number" id="stock_amount" name="stock_amount" placeholder="Ex: 50">
+                        </div>
+                        <div class="form-group">
+                            <label for="rating">Avaliação (1.0 - 5.0)</label>
+                            <input type="number" step="0.1" max="5" min="1" id="rating" name="rating" placeholder="Ex: 4.9">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="seller_name">Nome do Vendedor</label>
+                            <input type="text" id="seller_name" name="seller_name" placeholder="Ex: Olist, Mercado Livre">
+                        </div>
+                        <div class="form-group">
+                            <label for="seller_sales">Vendas nos Últimos 60 dias</label>
+                            <input type="number" id="seller_sales" name="seller_sales" placeholder="Ex: 1000">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group" style="flex: 1;">
+                            <label for="features_text">O que você precisa saber sobre este produto (uma linha por item)</label>
+                            <textarea id="features_text" placeholder="Ex:&#10;Memória RAM: 4 GB.&#10;Câmera traseira de 50Mpx." rows="4" style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px;"></textarea>
+                            <input type="hidden" id="features" name="features">
+                        </div>
+                        <div class="form-group" style="flex: 1;">
+                            <label for="char_text">Características (Formato: Nome: Valor, uma por linha)</label>
+                            <textarea id="char_text" placeholder="Ex:&#10;Tamanho da tela: 6.7&#10;Memória interna: 128 GB" rows="4" style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px;"></textarea>
+                            <input type="hidden" id="characteristics" name="characteristics">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="images">Fotos do Produto (Selecione múltiplas - até 6)</label>
+                            <input type="file" id="images" name="images" accept="image/*" multiple>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; gap: 12px;">
+                        <button type="submit" class="btn-submit" id="btn-save">Salvar Produto</button>
+                        <button type="button" id="btn-cancel-edit" style="display: none; background-color: #ccc; color: #333; border: none; padding: 12px 24px; border-radius: 6px; font-weight: bold; cursor: pointer;">Cancelar Edição</button>
+                    </div>
+                </form>
+            </section>
+
+            <section class="list-section">
+                <h3>Produtos Cadastrados</h3>
+                <div class="table-responsive">
+                    <table id="productsTable">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Foto</th>
+                                <th>Título</th>
+                                <th>Preço</th>
+                                <th>Estoque</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Preenchido via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,222 @@
+/* Checkout CSS */
+:root {
+    color-scheme: light;
+}
+
+/* View Handling */
+.checkout-view {
+    display: none;
+    width: 100%;
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Spinner */
+.ml-spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid rgba(52, 131, 250, 0.2);
+    border-top: 4px solid #3483fa;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Form Styles */
+.form-group-chk {
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.form-row-chk {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+}
+
+.form-group-chk label {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 8px;
+}
+
+.form-group-chk input[type="text"],
+.form-group-chk input[type="tel"] {
+    padding: 14px 12px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 16px;
+    color: #333;
+    outline: none;
+}
+
+.form-group-chk input:focus {
+    border-color: #3483fa;
+}
+
+.input-with-link {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+.input-with-link input {
+    padding-right: 120px;
+}
+
+.input-with-link a {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 14px;
+    color: #3483fa;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.btn-chk-primary {
+    background-color: #3483fa;
+    color: white;
+    border: none;
+    padding: 16px;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 500;
+    width: 100%;
+    cursor: pointer;
+}
+
+/* Payment View Styles */
+.payment-header {
+    background: #fff;
+    display: flex;
+    align-items: center;
+    padding: 16px;
+    border-bottom: 1px solid #ebebeb;
+}
+
+.payment-header i {
+    font-size: 20px;
+    color: #333;
+    cursor: pointer;
+}
+
+.address-card-blur {
+    background: #fff;
+    padding: 16px;
+    border-radius: 8px;
+    margin-bottom: 16px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+
+.payment-methods-card {
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+    overflow: hidden;
+}
+
+.payment-option {
+    display: flex;
+    align-items: center;
+    padding: 16px;
+    cursor: pointer;
+}
+
+.payment-option.border-top {
+    border-top: 1px solid #ebebeb;
+}
+
+.pay-icon-circle {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid #e6e6e6;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-right: 16px;
+    font-size: 20px;
+}
+
+.pay-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.pay-title {
+    font-size: 16px;
+    color: #333;
+}
+
+.pay-subtitle {
+    font-size: 13px;
+    color: #999;
+    margin-top: 2px;
+}
+
+.chevron-icon {
+    color: #ccc;
+    font-size: 14px;
+}
+
+.payment-more {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px;
+    background: #fcfcfc;
+    cursor: pointer;
+}
+
+.payment-more.border-top {
+    border-top: 1px solid #ebebeb;
+}
+
+.payment-footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: #fff;
+    padding: 0 16px 16px;
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+    z-index: 10;
+}
+
+@media (min-width: 481px) {
+    .payment-footer {
+        max-width: 480px;
+        margin: 0 auto;
+    }
+}
+
+.coupon-section {
+    padding: 16px 0;
+    border-bottom: 1px solid #ebebeb;
+}
+
+.coupon-section a {
+    color: #3483fa;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.total-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 16px;
+    color: #333;
+}
